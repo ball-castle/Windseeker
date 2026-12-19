@@ -1,0 +1,585 @@
+#atlas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(286px, 25vw, 395px);
+  padding: clamp(14px, 3vw, 70px);
+  isolation: isolate;
+}
+.atlas-frame {
+  position: relative;
+  border: 1px solid #bfa67d9e;
+  border-right: 0;
+  background: #122c31;
+  overflow: hidden;
+}
+#chart {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+}
+.atlas-frame:after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid #e2c89050;
+  pointer-events: none;
+}
+.north,
+.map-key,
+.scale-buttons {
+  position: absolute;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fae5ae;
+  pointer-events: none;
+}
+.north {
+  left: auto;
+  right: 32px;
+  top: 21px;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 22px;
+}
+.north i {
+  height: 47px;
+  width: 13px;
+  background: linear-gradient(90deg, #edcd95 50%, #a19069 50%);
+  clip-path: polygon(50% 0%, 100% 66%, 50% 100%, 0% 66%);
+}
+.scale-buttons {
+  top: 23px;
+  flex-direction: column;
+  gap: 7px;
+}
+.map-key {
+  bottom: 21px;
+  font-size: 14px;
+  color: #fff0d3;
+}
+.map-key span {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+.map-key .glyph {
+  color: #84f3ed;
+}
+#atlas aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 0;
+  overflow: auto;
+  padding: clamp(19px, 2.2vw, 50px);
+  touch-action: pan-y;
+  scrollbar-width: thin;
+}
+.progress-rule {
+  background: #ffdd9930;
+  height: 2px;
+  margin: 6px 0 12px;
+  flex: none;
+}
+#visited-bar {
+  display: block;
+  height: 100%;
+  background: var(--brass);
+}
+#status-visits {
+  color: #dfcca5;
+  letter-spacing: 0.11em;
+  font-size: 15px;
+}
+.destination {
+  margin: auto 0;
+  padding: 24px 0;
+}
+#atlas-region {
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+.destination-name {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+#atlas-site {
+  font-size: clamp(24px, 2.1vw, 40px);
+  letter-spacing: 0.1em;
+}
+#atlas-label {
+  font-size: 13px;
+  color: #fae5b9;
+  border: 1px solid #e7c99682;
+  background: #863e2e8a;
+  padding: 3px 5px;
+  white-space: nowrap;
+}
+#atlas-description {
+  color: #d6e1da;
+  font-size: 16px;
+  line-height: 1.87;
+  letter-spacing: 0.06em;
+  margin: 16px 0 26px;
+}
+#site-list {
+  width: 100%;
+  background: #132933;
+  color: #f0d7aa;
+  border: 1px solid #e5ce9942;
+  padding: 10px;
+}
+.pair {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+.pair button {
+  flex: 1;
+}
+.map-foot {
+  font-size: 14px;
+}
+.map-foot p {
+  display: flex;
+  justify-content: space-between;
+  margin: 9px 0;
+}
+#storage {
+  color: #c2d1c8;
+  font-size: 13px;
+}
+#photo {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #06121c33, transparent 12%, transparent 88%, #06121c44);
+}
+.photo-heading {
+  left: var(--gutter);
+  gap: 10px;
+  font-size: 22px;
+  margin-top: 6px;
+}
+.photo-corners {
+  position: absolute;
+  inset: 10px;
+  background:
+    linear-gradient(#fff6cf9a 0 0) left top,
+    linear-gradient(#fff6cf9a 0 0) right top,
+    linear-gradient(#fff6cf9a 0 0) right bottom,
+    linear-gradient(#fff6cf9a 0 0) left bottom;
+  background-size: 25px 1px;
+  background-repeat: no-repeat;
+}
+.photo-corners:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  background-size: 1px 25px;
+}
+.photo-tools {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+.photo-tools span {
+  margin-right: 14px;
+  font-size: 15px;
+}
+.photo-tools button {
+  height: 42px;
+  backdrop-filter: blur(12px);
+  background-color: #10242ebd;
+}
+.photo-tools b {
+  font-weight: normal;
+}
+#touch {
+  display: none;
+}
+@media (pointer: coarse), (hover: none) {
+  #touch {
+    display: block;
+  }
+  #hints,
+  .tool small {
+    display: none;
+  }
+  #stick,
+  #touch button {
+    position: absolute;
+    border: 1px solid #fce7b39c;
+    box-shadow:
+      inset 0 0 15px #99a99255,
+      0 1px 9px #0e1d2555;
+    display: grid;
+    place-items: center;
+    background: #112e3c73;
+    pointer-events: auto;
+    touch-action: none;
+    border-radius: 50%;
+    font-size: 20px;
+    color: #fff5cb;
+  }
+  #stick {
+    width: 110px;
+    height: 110px;
+    left: max(32px, env(safe-area-inset-left));
+    bottom: 36px;
+  }
+  #stick i {
+    width: 47px;
+    height: 47px;
+    border-radius: 50%;
+    border: 1px solid #faf2cfbb;
+    background: #e8debb6e;
+  }
+  #touch button {
+    width: 51px;
+    height: 51px;
+    padding: 0;
+  }
+  #touch button.pressed {
+    background: #e1c68e88;
+  }
+  #touch button[data-key='KeyF'] {
+    right: 22px;
+    bottom: 34px;
+    width: 62px;
+    height: 62px;
+  }
+  #touch button[data-key='Space'] {
+    bottom: 109px;
+    right: 28px;
+  }
+  #touch button[data-key='KeyQ'] {
+    bottom: 102px;
+    right: 97px;
+    visibility: hidden;
+  }
+  #touch.in-air button[data-key='KeyQ'] {
+    visibility: visible;
+  }
+  #touch button[data-key='ShiftLeft'] {
+    bottom: 38px;
+    right: 100px;
+  }
+  #flight {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 19px;
+    font-size: 13px;
+  }
+  .wind-medallion {
+    width: 28px;
+    height: 28px;
+  }
+  #flight #mode {
+    font-size: 16px;
+  }
+  #flight #altitude {
+    font-size: 12px;
+  }
+  .photo-tools span {
+    display: none;
+  }
+}
+@media (max-width: 970px) {
+  #hud {
+    --top: max(15px, env(safe-area-inset-top));
+    font-size: 15px;
+  }
+  #hints {
+    font-size: 13px;
+    gap: 13px;
+    bottom: 13px;
+  }
+  #flight {
+    bottom: 80px;
+  }
+  #realm {
+    font-size: 21px;
+  }
+  #place {
+    font-size: 14px;
+  }
+  .seal {
+    width: 43px;
+    height: 43px;
+  }
+  .tool {
+    width: 38px;
+    height: 38px;
+  }
+  .toptools {
+    gap: 10px;
+  }
+  .map-key,
+  .photo-tools span {
+    display: none;
+  }
+  .scale-buttons {
+    left: 12px;
+    top: 12px;
+  }
+  .scale-buttons .tool {
+    width: 31px;
+    height: 31px;
+  }
+  .north {
+    right: 12px;
+    top: 12px;
+    font-size: 16px;
+  }
+  .north i {
+    height: 29px;
+    width: 9px;
+  }
+  .destination {
+    padding: 14px 0;
+  }
+  #atlas-description {
+    font-size: 14px;
+    margin: 11px 0 16px;
+  }
+  #atlas aside {
+    padding: 21px;
+  }
+  .maptitle {
+    margin-bottom: 10px;
+  }
+}
+@media (max-width: 670px) {
+  #bearing {
+    top: 70px;
+    width: 220px;
+  }
+  #goal {
+    font-size: 13px;
+  }
+  #hints {
+    font-size: 12px;
+    gap: 8px;
+    padding: 9px 28px;
+  }
+  #hints .bind:last-child {
+    display: none;
+  }
+  #hints kbd {
+    font-size: 10px;
+  }
+  .photo-tools {
+    gap: 5px;
+    font-size: 14px;
+  }
+  .photo-tools button {
+    padding: 6px;
+  }
+  .window {
+    width: 100%;
+    padding: 18px;
+    max-height: 92vh;
+  }
+  .window button:not(.tool) {
+    padding: 8px;
+    letter-spacing: 0;
+  }
+  .guide-options,
+  .keynotes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .keynotes,
+  .keynotes kbd {
+    font-size: 12px;
+  }
+  .guide-options button:last-child {
+    margin: 0;
+  }
+  .line,
+  .choices {
+    gap: 4px;
+  }
+  .line button {
+    min-width: auto;
+  }
+  .line span {
+    font-size: 11px;
+  }
+  .setting-row {
+    gap: 2px;
+    grid-template-columns: 41px 1fr;
+    font-size: 14px;
+  }
+  #atlas {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+    padding: 8px;
+  }
+  #atlas aside {
+    padding: 16px 19px;
+    position: relative;
+  }
+  .maptitle h2 {
+    font-size: 19px;
+  }
+  .maptitle .eyebrow,
+  #atlas .map-foot,
+  .progress-rule,
+  #atlas-region {
+    display: none;
+  }
+  #status-visits {
+    position: absolute;
+    top: 28px;
+    left: 118px;
+    font-size: 13px;
+  }
+  .destination {
+    padding: 0;
+  }
+  #atlas-site {
+    font-size: 19px;
+  }
+  #atlas-description {
+    margin: 6px 0;
+    line-height: 1.55;
+  }
+  #site-list {
+    position: absolute;
+    right: 19px;
+    top: 62px;
+    width: 44%;
+    padding: 5px;
+    font-size: 14px;
+  }
+  #atlas aside {
+    max-height: 45vh;
+  }
+  .maptitle {
+    margin-bottom: 5px;
+  }
+  .atlas-frame {
+    border-right: 1px solid var(--line);
+    border-bottom: 0;
+  }
+}
+@media (max-height: 580px) {
+  #atlas {
+    padding: 8px;
+    grid-template-columns: 1fr 244px;
+    grid-template-rows: 1fr;
+  }
+  #atlas aside {
+    max-height: none;
+    padding: 15px;
+  }
+  .maptitle h2 {
+    font-size: 20px;
+  }
+  .maptitle .eyebrow,
+  .map-foot,
+  #atlas-region {
+    display: none;
+  }
+  #atlas-site {
+    font-size: 19px;
+  }
+  #atlas-description {
+    line-height: 1.45;
+    font-size: 13px;
+    margin: 8px 0;
+  }
+  #atlas #site-list {
+    position: static;
+    width: 100%;
+    padding: 6px;
+  }
+  #atlas .pair {
+    gap: 4px;
+    margin-top: 7px;
+  }
+  #atlas .pair button {
+    padding: 7px;
+  }
+  #atlas #status-visits {
+    position: static;
+    font-size: 12px;
+  }
+  #bearing {
+    top: 10px;
+    width: 26vw;
+  }
+  #toast {
+    top: 17%;
+    padding: 8px 0;
+  }
+  #toast-name {
+    font-size: 22px;
+    margin: 3px 0;
+  }
+  .photo-tools {
+    font-size: 14px;
+  }
+  .photo-tools button {
+    padding: 8px;
+  }
+}
+@media (pointer: coarse) and (max-width: 970px) {
+  #flight {
+    bottom: 15px;
+  }
+  .guide-note {
+    font-size: 12px;
+  }
+}
+@media (pointer: coarse) and (max-width: 480px) {
+  #flight {
+    left: 22px;
+    bottom: 174px;
+    transform: none;
+    gap: 8px;
+  }
+  #flight .wind-medallion {
+    width: 24px;
+    height: 24px;
+  }
+  #play-ui #bearing {
+    width: 258px;
+  }
+  #atlas aside {
+    max-height: 40vh;
+  }
+}
+@media (pointer: coarse) and (orientation: landscape) {
+  #bearing {
+    width: min(310px, 39vw);
+  }
+}
+@media (max-width: 380px) {
+  .seal {
+    display: none;
+  }
+  .toptools {
+    gap: 6px;
+  }
+  .tool {
+    width: 34px;
+    height: 34px;
+  }
+}

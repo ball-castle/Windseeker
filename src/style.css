@@ -1,0 +1,96 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: dark;
+  font-family: 'STKaiti', 'KaiTi', 'Kaiti SC', 'Songti SC', 'SimSun', serif;
+  color: #fff7df;
+  background: #142739;
+}
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  user-select: none;
+}
+body {
+  touch-action: none;
+}
+canvas#world {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  cursor: grab;
+}
+canvas#world:active {
+  cursor: grabbing;
+}
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  text-shadow:
+    0 1px 6px #0b1e26,
+    0 2px 12px #08172388;
+}
+#intro {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 100%, #486068, #1b303d 54%, #0d1b25);
+  display: grid;
+  place-items: center;
+  z-index: 20;
+  transition: opacity 0.9s;
+  pointer-events: none;
+}
+#intro.done {
+  opacity: 0;
+}
+.intro-center {
+  text-align: center;
+  transform: translateY(-1.5rem);
+}
+h1 {
+  font-size: clamp(40px, 6.4vw, 100px);
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  margin: 0.23em -0.24em 0.55em 0;
+}
+.overline {
+  color: #e5cc9e;
+  font: 12px Georgia;
+  letter-spacing: 0.35em;
+}
+.load-rule {
+  height: 1px;
+  width: 90%;
+  margin: 0 auto 1.25rem;
+  background: #ffffff35;
+}
+.load-rule i {
+  display: block;
+  width: 2%;
+  height: 1px;
+  background: #ffde9d;
+  transition: width 0.34s;
+  box-shadow: 0 0 10px #ffdf94;
+}
+#status {
+  font-size: 14px;
+  letter-spacing: 0.23em;
+  color: #f0e2c8cc;
+}
+#hud .debug {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  white-space: pre;
+  line-height: 1.5;
+  font:
+    14px Consolas,
+    monospace;
+}

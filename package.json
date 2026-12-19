@@ -1,0 +1,26 @@
+{
+  "name": "windseeker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "format": "prettier --write src/*.ts src/*.css tests/*.ts tools/*.mjs vite.config.mjs",
+    "check": "tsc --noEmit",
+    "test:offline": "node tools/offline.mjs offline",
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build && node tools/pack.mjs",
+    "test": "tsx --test tests/*.test.ts",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.180.0",
+    "playwright-core": "^1.57.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.15",
+    "typescript": "5.9",
+    "vite": "^7.3.7"
+  }
+}
